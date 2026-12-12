@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PresentSir Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background: white;
+            padding: 35px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #17243a;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0875dc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #075bb0;
+        }
+
+        #message {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>PresentSir</h2>
+    <p>Attendance Management System</p>
+
+    <form onsubmit="login(event)">
+        <input type="text"
+               id="username"
+               placeholder="Enter Username"
+               required>
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">Login</button>
+        <p id="message"></p>
+    </form>
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    // Demo credentials only
+    if (username === "admin" &&
+        password === "admin123") {
+
+        window.location.href = "index.html";
+
+    } else {
+        document.getElementById("message").innerText =
+            "Invalid username or password!";
+    }
+}
+</script>
+
+</body>
+</html>
